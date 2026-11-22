@@ -34,14 +34,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ) ? $_POST['confirm_password'] : '';
 
     // Validate full name.
-    if (
-        $name === '' ||
-        !mb_check_encoding($name, 'UTF-8') ||
-        mb_strlen($name, 'UTF-8') > 100 ||
-        preg_match('/\p{C}/u', $name)
-    ) {
-        $errors[] = 'Enter a valid name (maximum 100 characters).';
-    }
+if (
+    $name === '' ||
+    !mb_check_encoding($name, 'UTF-8') ||
+    mb_strlen($name, 'UTF-8') > 100 ||
+    preg_match('/\p{C}/u', $name) ||
+    preg_match('/<[^>]*>/', $name)
+) {
+    $errors[] = 'Enter a valid name (maximum 100 characters).';
+}
 
     // Validate email.
     if (
@@ -262,8 +263,6 @@ foreach ($errors as $error) {
     </button>
 
 </form>
-
-cks and keep only this one:
 
 <script src="<?= esc(app_url('js/password-requirements.js')) ?>" defer></script>
 
