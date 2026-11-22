@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+body { font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f3f6fa; color: #172d44; margin: 0; }
+main { max-width: 1200px; margin: 32px auto; padding: 26px; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(20,40,60,.07); }
+header { border-bottom: 1px solid #dce3e9; padding-bottom: 15px; margin-bottom: 22px; }
+a { color: #086782; }
+h1 { margin-top: 18px; }
+label { display: block; margin: 15px 0; }
+input, textarea { display: block; width: 100%; max-width: 650px; padding: 10px; font: inherit; border: 1px solid #aab8c5; border-radius: 5px; margin-top: 5px; }
+textarea { min-height: 100px; }
+button, .button-link { display: inline-block; padding: 10px 18px; background: #086782; color: white; border: 0; border-radius: 5px; font: inherit; text-decoration: none; cursor: pointer; margin-top: 8px; }
+button:hover, .button-link:hover { background: #064e63; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 11px; border-bottom: 1px solid #ddd; text-align: left; overflow-wrap: anywhere; }
+.scroll { overflow: auto; }
+.error { color: #a02020; background: #fff0f0; padding: 10px; border-radius: 5px; }
+.success { color: #12642d; }
+.notice { background: #eef8f1; border-left: 4px solid #27834b; padding: 14px; margin: 15px 0; overflow-wrap: anywhere; }
+dt { font-weight: 700; }
+dd { margin: 0 0 15px; overflow-wrap: anywhere; }
+small { color: #526475; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; margin-top: 22px; }
+.card { border: 1px solid #dce3e9; border-radius: 8px; padding: 18px; }
+.card h2 { margin-top: 0; }
+footer { border-top: 1px solid #e2e7eb; margin-top: 28px; padding-top: 12px; }
+
+/* ParcelTrack Lite top banner */
+.site-header { background: #173b63; color: #fff; padding: 20px 24px; border-radius: 10px 10px 0 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+.brand-section { display: flex; align-items: center; gap: 12px; }
+.brand-icon { width: 44px; height: 44px; background: #fff; color: #173b63; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; flex-shrink: 0; }
+.brand-name { font-size: 22px; font-weight: bold; }
+.brand-description { font-size: 12px; color: #d5e3f1; margin-top: 4px; }
+
+/* Login and Register buttons */
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.header-button { display: inline-block; padding: 9px 22px; border-radius: 6px; font-weight: 600; font-size: 14px; text-decoration: none; transition: background .2s; }
+.login-button { background: #fff; color: #173b63; border: 1px solid #fff; }
+.login-button:hover { background: #e5edf5; }
+.register-button { background: #1685a5; color: #fff; border: 1px solid #1685a5; }
+.register-button:hover { background: #106b87; }
+
+/* Logged-in user information */
+.user-banner { display: flex; align-items: center; gap: 12px; }
+.user-information { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+.welcome-text { font-weight: bold; font-size: 14px; }
+.user-email { font-size: 12px; color: #d5e3f1; }
+.role-badge { padding: 7px 13px; border-radius: 20px; background: #fff; color: #173b63; font-size: 12px; font-weight: bold; }
+.role-admin { background: #ffe6b3; color: #805000; }
+.role-rider { background: #d8f0ff; color: #075985; }
+.role-seller { background: #d9f7e5; color: #166534; }
+
+/* Navigation */
+.main-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; padding: 13px 18px; background: #eaf0f6; }
+.main-navigation a { color: #173b63; text-decoration: none; font-weight: 600; }
+.main-navigation a:hover { text-decoration: underline; }
+.main-navigation .logout-form { margin-left: auto; }
+.main-navigation button { cursor: pointer; }
+
+/* Account role selection buttons */
+.role-fieldset { border: 0; padding: 0; margin: 15px 0 22px; }
+.role-fieldset legend { font-weight: 600; margin-bottom: 10px; }
+.role-options { display: flex; gap: 14px; max-width: 500px; }
+.role-option { flex: 1; margin: 0; cursor: pointer; }
+.role-option input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.role-option span { display: block; padding: 13px 20px; text-align: center; background: #f3f6fa; color: #173b63; border: 2px solid #cbd5df; border-radius: 8px; font-weight: 700; transition: all .2s; }
+.role-option:hover span { border-color: #1685a5; background: #eaf5f9; }
+.role-option input:checked + span { background: #173b63; border-color: #173b63; color: #fff; }
+.role-option input:focus-visible + span { outline: 3px solid #1685a5; outline-offset: 3px; }
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    main { margin: 0; padding: 18px; border-radius: 0; }
+    .site-header { align-items: flex-start; flex-direction: column; }
+    .header-actions { width: 100%; }
+    .header-button { text-align: center; flex: 1; }
+    .user-information { text-align: left; }
+    .user-banner { flex-wrap: wrap; }
+    .main-navigation { gap: 12px; }
+    .main-navigation .logout-form { margin-left: 0; }
+    .role-options { gap: 10px; }
+}
