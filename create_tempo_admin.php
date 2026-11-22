@@ -20,7 +20,6 @@ if ($check->fetch()) {
 
 // Hash the temporary password
 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-
 if ($passwordHash === false) {
     exit('Unable to generate password hash.');
 }
