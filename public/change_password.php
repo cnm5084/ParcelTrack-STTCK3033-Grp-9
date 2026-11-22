@@ -45,10 +45,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Current password is incorrect.';
     }
 
-    // Password length validation.
-    if (strlen($new) < 10 || strlen($new) > 72) {
-        $errors[] = 'New password must be between 10 and 72 bytes.';
-    }
+   // Validate new password.
+if (mb_strlen($new, 'UTF-8') < 10) {
+    $errors[] = 'New password must contain at least 10 characters.';
+}
+
+if (strlen($new) > 72) {
+    $errors[] = 'New password must not exceed 72 bytes.';
+}
+
+if (!preg_match('/[A-Z]/', $new)) {
+    $errors[] = 'New password must contain at least one uppercase letter.';
+}
+
+if (!preg_match('/[a-z]/', $new)) {
+    $errors[] = 'New password must contain at least one lowercase letter.';
+}
+
+if (!preg_match('/[0-9]/', $new)) {
+    $errors[] = 'New password must contain at least one number.';
+}
+
+if (!preg_match('/[^A-Za-z0-9]/', $new)) {
+    $errors[] = 'New password must contain at least one special symbol.';
+}
 
     // Confirm password.
     if ($new !== $confirm) {
@@ -136,16 +156,28 @@ foreach ($errors as $error) {
     </label>
 
     <label>
-        New password (at least 10 characters)
-        <input
-            type="password"
-            name="new_password"
-            minlength="10"
-            maxlength="72"
-            required
-            autocomplete="new-password"
-        >
-    </label>
+    New password
+    <input
+        type="password"
+        id="new_password"
+        name="new_password"
+        minlength="10"
+        maxlength="72"
+        required
+        autocomplete="new-password"
+    >
+</label>
+
+<div class="password-requirements">
+    <p>Password requirements:</p>
+    <ul>
+        <li id="req-new-length"><span>✗</span> At least 10 characters</li>
+        <li id="req-new-upper"><span>✗</span> At least one uppercase letter (A-Z)</li>
+        <li id="req-new-lower"><span>✗</span> At least one lowercase letter (a-z)</li>
+        <li id="req-new-number"><span>✗</span> At least one number (0-9)</li>
+        <li id="req-new-symbol"><span>✗</span> At least one special symbol (!@#$%)</li>
+    </ul>
+</div>
 
     <label>
         Confirm new password
@@ -161,5 +193,5 @@ foreach ($errors as $error) {
 
     <button type="submit">Update password</button>
 </form>
-
+<script src="<?= esc(app_url('js/change-password-requirements.js')) ?>" defer></script>
 <?php bottom(); ?>

@@ -59,12 +59,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Enter a valid phone number.';
     }
 
-    // Validate password.
-    if (
-        strlen($password) < 10 ||
-        strlen($password) > 72
-    ) {
-        $errors[] = 'Password must be between 10 and 72 bytes.';
+    // Validate password length.
+    if (mb_strlen($password, 'UTF-8') < 10) {
+        $errors[] = 'Password must contain at least 10 characters.';
+    }
+
+    // Limit password size for PASSWORD_DEFAULT compatibility.
+    if (strlen($password) > 72) {
+        $errors[] = 'Password must not exceed 72 bytes.';
+    }
+
+    // Validate uppercase letter.
+    if (!preg_match('/[A-Z]/', $password)) {
+        $errors[] = 'Password must contain at least one uppercase letter.';
+    }
+
+    // Validate lowercase letter.
+    if (!preg_match('/[a-z]/', $password)) {
+        $errors[] = 'Password must contain at least one lowercase letter.';
+    }
+
+    // Validate number.
+    if (!preg_match('/[0-9]/', $password)) {
+        $errors[] = 'Password must contain at least one number.';
+    }
+
+    // Validate special symbol.
+    if (!preg_match('/[^A-Za-z0-9]/', $password)) {
+        $errors[] = 'Password must contain at least one special symbol.';
     }
 
     // Confirm password.
@@ -190,9 +212,10 @@ foreach ($errors as $error) {
     </label>
 
     <label>
-        Password (At least 10 characters)
+        Password
         <input
             type="password"
+            id="password"
             name="password"
             minlength="10"
             maxlength="72"
@@ -200,6 +223,27 @@ foreach ($errors as $error) {
             autocomplete="new-password"
         >
     </label>
+
+    <div class="password-requirements">
+        <p>Password requirements:</p>
+        <ul>
+            <li id="req-length">
+                <span>✗</span> At least 10 characters
+            </li>
+            <li id="req-upper">
+                <span>✗</span> At least one uppercase letter (A-Z)
+            </li>
+            <li id="req-lower">
+                <span>✗</span> At least one lowercase letter (a-z)
+            </li>
+            <li id="req-number">
+                <span>✗</span> At least one number (0-9)
+            </li>
+            <li id="req-symbol">
+                <span>✗</span> At least one special symbol (!@#$%)
+            </li>
+        </ul>
+    </div>
 
     <label>
         Confirm Password
@@ -218,5 +262,9 @@ foreach ($errors as $error) {
     </button>
 
 </form>
+
+cks and keep only this one:
+
+<script src="<?= esc(app_url('js/password-requirements.js')) ?>" defer></script>
 
 <?php bottom(); ?>

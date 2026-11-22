@@ -78,3 +78,26 @@ footer { border-top: 1px solid #e2e7eb; margin-top: 28px; padding-top: 12px; }
     .main-navigation .logout-form { margin-left: 0; }
     .role-options { gap: 10px; }
 }
+/* Password requirements */
+.password-requirements {
+    margin: -8px 0 18px;
+    font-size: 13px;
+}
+
+.password-requirements p {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.password-requirements ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.password-requirements li {
+    margin: 4px 0;
+    color: #dc3545;
+}
+.password-requirements li span {display: inline-block;width: 20px;font-weight: bold;}
+.password-requirements li.valid {color: #198754;}
